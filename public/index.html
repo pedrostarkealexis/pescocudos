@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Para você</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Botão discreto inicial de tela cheia (some após o primeiro toque) -->
+    <button id="fullscreen-btn" type="button">⛶ Tela cheia</button>
+
+    <!-- Topo básico TikTok (Seguindo | Para você + Lupa) -->
+    <header id="top-bar">
+      <div class="top-spacer"></div>
+      <div class="top-tabs">
+        <button class="tab" type="button">Seguindo</button>
+        <button class="tab active" type="button">Para você</button>
+      </div>
+      <div class="top-search" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2" />
+          <path d="M15.5 15.5L20.5 20.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+      </div>
+    </header>
+
+    <!-- Feed vertical infinito com reciclagem de DOM -->
+    <main id="feed"></main>
+
+    <!-- Barra inferior TikTok -->
+    <nav id="bottom-bar" aria-label="Navegação">
+      <button class="nav-btn active" type="button">
+        <svg viewBox="0 0 24 24">
+          <path fill-rule="evenodd" fill="currentColor" d="M3 10.6c0-.44.2-.86.55-1.14l7.5-6a1.5 1.5 0 0 1 1.9 0l7.5 6c.35.28.55.7.55 1.14V19.5A1.5 1.5 0 0 1 19.5 21h-15A1.5 1.5 0 0 1 3 19.5v-8.9z M10 21v-5.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V21h-4z" />
+        </svg>
+        <span>Início</span>
+      </button>
+
+      <button class="nav-btn" type="button">
+        <svg viewBox="0 0 24 24">
+          <circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <path d="M3.2 19.5c0-3 2.5-5 5.8-5s5.8 2 5.8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          <circle cx="16.5" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7" />
+          <path d="M16 14.5c2.5.4 4.8 2 4.8 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+        </svg>
+        <span>Amigos</span>
+      </button>
+
+      <button class="nav-create" type="button" aria-label="Criar">
+        <span class="pill-cyan"></span>
+        <span class="pill-pink"></span>
+        <span class="pill-white">
+          <svg viewBox="0 0 24 24" width="18" height="18">
+            <path d="M12 5v14M5 12h14" stroke="#000" stroke-width="2.8" stroke-linecap="round" />
+          </svg>
+        </span>
+      </button>
+
+      <button class="nav-btn" type="button">
+        <svg viewBox="0 0 24 24">
+          <path d="M4.5 5h15A1.5 1.5 0 0 1 21 6.5v10a1.5 1.5 0 0 1-1.5 1.5H9.5l-4 3v-3H4.5A1.5 1.5 0 0 1 3 16.5v-10A1.5 1.5 0 0 1 4.5 5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M8.5 11.5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span>Mensagens</span>
+      </button>
+
+      <button class="nav-btn" type="button">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <path d="M4.8 20c0-3.5 3.1-5.8 7.2-5.8s7.2 2.3 7.2 5.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span>Perfil</span>
+      </button>
+    </nav>
+
+    <!-- Takeover fullscreen do vídeo sincronizado -->
+    <div id="cue-overlay" aria-hidden="true">
+      <video id="cue-video" preload="auto" muted playsinline webkit-playsinline disablepictureinpicture></video>
+      <div id="cue-fallback" hidden>CUE ATIVO (adicione ./cue.mp4)</div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

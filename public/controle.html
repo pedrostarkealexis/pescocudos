@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Vídeo</title>
+  <link rel="stylesheet" href="./control.css">
+</head>
+<body>
+  <main class="control">
+    <header class="topline">
+      <span class="signal" id="connection-dot" aria-hidden="true"></span>
+      <span id="connection-label">Conectando</span>
+    </header>
+
+    <section class="stage" aria-labelledby="title">
+      <h1 id="title">Vídeo</h1>
+      <div class="receiver" aria-live="polite">
+        <span class="receiver-mark" aria-hidden="true"></span>
+        <span id="receiver-label">Aguardando tela</span>
+      </div>
+      <button id="trigger-button" class="trigger" type="button" disabled>
+        <span class="play-icon" aria-hidden="true"></span>
+        <span>ATIVAR VÍDEO</span>
+      </button>
+      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+    </section>
+    <footer>
+      <button id="stop-button" class="stop" type="button" disabled>Encerrar vídeo</button>
+    </footer>
+  </main>
+  <script src="./control.js" defer></script>
+</body>
+</html>
